@@ -48,7 +48,7 @@ fn extend_router(
 ) -> axum::Router<std::sync::Arc<RfqState>> {
     // RFQ flow arrives via FIX 4.4 QuoteReq / WS sessions; the HTTP
     // router carries health + admin (DESIGN.md §2). Data endpoints land
-    // with the RFW/handler pass like the sibling services.
+    // with the SDUI/handler pass like the sibling services.
 
     app
         // ── Sentin8:Policy admin API - shared implementation;

@@ -236,12 +236,12 @@ sequenceDiagram
     end
 ```
 
-### Request family: admin RFW / policy
+### Request family: admin SDUI / policy
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant A as Admin (Dash RFW host)
+    participant A as Admin (Dash SDUI host)
     participant H as axum router
     participant S as Shield (sentin8-policy)
     participant DB as db exchange8
@@ -255,7 +255,7 @@ sequenceDiagram
         H->>DB: query under RLS transaction context
         H-->>A: policy set / relation / attribute rows
     end
-    Note over A,DB: RFW pages rfqs · pairs · lp-sessions are registered,<br/>their UI/data handlers ride the runtime wiring pass (DESIGN §10)
+    Note over A,DB: SDUI pages rfqs · pairs · lp-sessions are registered,<br/>their UI/data handlers ride the runtime wiring pass (DESIGN §10)
 ```
 
 ## 3. Data Model
@@ -432,7 +432,7 @@ are `exchange8_rfq_not_found` (404), `exchange8_rfq_quote_late` (422) and
 | LP session | Quote responses, last look, streaming pushes/withdraws | `exchange8:rfq:quote` + LP entitlement | `exchange8:rfq:quote:*`, `exchange8:rfq:stream:*` |
 | Market data (entitled feeds) | Anonymized tape (MemBus family `rfq.event`, newest-wins) | session entitlement; `exchange8:rfq:stream:read` | tape entries (no identities) |
 | LP scorecard (admin) | Last-look analytics snapshot | `exchange8:rfq:rfq:read` | - |
-| Admin (RFW) | Pages `rfqs`, `pairs`, `lp-sessions` (`/v1/admin/ui/{page}` + `POST /v1/admin/{resource}`) | `exchange8:rfq:rfq:read` / `:write` / `exchange8:fx:pairs:admin` | - |
+| Admin (SDUI) | Pages `rfqs`, `pairs`, `lp-sessions` (`/v1/admin/ui/{page}` + `POST /v1/admin/{resource}`) | `exchange8:rfq:rfq:read` / `:write` / `exchange8:fx:pairs:admin` | - |
 | Admin | Shield policy-admin API (`exchange8:rfq:policy:read` / `:write`, role `exchange8:rfq:admin`) | scope-mirror + admin scopes | `sentin8:sys:policy` family |
 | Ops | `GET /v1/health`, `/openapi.json` | unauthenticated (health) | - |
 
@@ -760,7 +760,7 @@ graph TD
   wired in this binary - the HTTP router carries health + Shield
   policy-admin only, and no domain endpoint/handler mounts exist. Wiring
   lands with the runtime-wiring pass mirroring the sibling services.
-- RFW pages (`rfqs`, `pairs`, `lp-sessions`) are registered but their
+- SDUI pages (`rfqs`, `pairs`, `lp-sessions`) are registered but their
   UI/data handlers (`/v1/admin/ui/{page}`, `/v1/admin/{resource}`) are not
   mounted in this binary.
 - `rfq.outbox` emission (event types per lifecycle transition, stream

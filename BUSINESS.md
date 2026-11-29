@@ -43,7 +43,7 @@
 | 7 | LP scorecards | Per-LP counters (hits parked, accepts, rejects by reason, late accepts) with a derived reject rate |
 | 8 | FX pair & tenor master | Pair metadata on top of the security master: pip size, big figure, settlement (T+0/T+1/T+2), NDF flag, serving model per pair, cutoff; tenor catalog (SP, 1W..12M) with value-date rules |
 | 9 | Currency exposure records | Net position and limit per currency (with value-date buckets for forwards) |
-| 10 | Admin surfaces | Three RFW admin pages (RFQs, FX pairs, LP sessions) plus the Shield policy-admin API |
+| 10 | Admin surfaces | Three SDUI admin pages (RFQs, FX pairs, LP sessions) plus the Shield policy-admin API |
 | 11 | Events & audit | Every state change journaled locally, relayed to Sentin8:Bus (outbox producer), pushed to the platform audit ingest |
 
 **What the service does NOT own (business boundary)**

@@ -61,7 +61,7 @@ tests deterministic.
 | `engine.rs` | `RfqEngine` pure core: RFQ state machine, quote windows + late handling, hit binding at the quoted deal leg, last-look parking/accept/reject, streaming quote books, trade-id counter, reject counters, sweep |
 | `conformance.rs` | Five engine conformance scenarios (quote-window expiry, late-quote non-binding, last-look binding incl. late accepts, last-look reject, stream binding) driven on a scripted clock |
 | `tape.rs` | `RfqTape` anonymized public feed projection + `LastLookAnalytics` per-LP scorecard (private, admin-scoped) |
-| `registration.rs` | Self-registration: Shield scope-mirror policy set (`scope-mirror`, enforced), PG role, admin scopes, error codes, RFW admin pages, M2M DCR grants, SQL init migration |
+| `registration.rs` | Self-registration: Shield scope-mirror policy set (`scope-mirror`, enforced), PG role, admin scopes, error codes, SDUI admin pages, M2M DCR grants, SQL init migration |
 | `sql/init.sql` | Schema `rfq`: FX pair/tenor master, RFQ lifecycle, quotes, rejects, streaming quotes, currency exposure + `rfq.outbox` + `rfq.audit_journal`, all RLS FORCE'd |
 
 ```mermaid
@@ -244,7 +244,7 @@ Pure concepts - how the model fits together (no signatures):
   health + Shield policy admin only, and no domain handler mounts exist.
   Runtime wiring lands with the router/handler pass mirroring the sibling
   services.
-- RFW admin pages (`rfqs`, `pairs`, `lp-sessions`) are registered with the
+- SDUI admin pages (`rfqs`, `pairs`, `lp-sessions`) are registered with the
   platform admin shell; their UI/data handlers
   (`/v1/admin/ui/{page}`, `/v1/admin/{resource}`) are not mounted.
 - `rfq.outbox` emission from the engine (event types per lifecycle event +
