@@ -1,6 +1,5 @@
 # Exchange8:RFQ
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/services/rfq)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev)
 ## 1. Summary
@@ -13,8 +12,8 @@ inside a bounded quote window, the client hits one quote, and the LP's
 RFQ flow the engine operates the **streaming-quote** side channel (LPs push
 two-way prices continuously; a hit binds the newest still-valid,
 non-withdrawn quote), projects an **anonymized public tape** of RFQ
-activity, and maintains the per-LP **last-look scorecard**. It is a Rust
-axum binary built on the platform `sentin8::shell` crate (Sentin8 Shell):
+activity, and maintains the per-LP **last-look scorecard**. It is an
+HTTP binary built on the platform `sentin8::shell` crate (Sentin8 Shell):
 global allocator, graceful drain.
 
 ## 2. Motivation
